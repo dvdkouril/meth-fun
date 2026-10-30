@@ -1,3 +1,18 @@
 # methylation
 
 Exploring methylation data from nanopore sequencing.
+
+## main idea
+- .bedmethyl files are basically BED -> dataframe loadable by oxbow
+- transform to a dataframe / arrow
+- duckdb will provide super fast querying
+- my generalization of many ways to select regions on genome
+- mosaic will provide super fast interface to specify the queries
+
+## biological motivation
+
+When looking at methylation / modification, you sometimes need to scope down
+which regions of the genome you're analyzing, otherwise you get noise or other
+factors that skew your analysis. Currently, it's not easy to specify the
+genomic ranges of interest, as well as interactively explore the methylation
+data to drive hypotheses about which regions might be worth exploring (loop).
