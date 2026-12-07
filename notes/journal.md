@@ -21,4 +21,8 @@ Format:
   Set up the `notes/` folder and `CLAUDE.md`.
 - Decided: study data (3 DLBCL + 1 control, bedMethyl ready) stays private.
   Development and the demo use public HG004 (NA24143) data from ONT Open Data / GIAB.
-- Next: `uv sync`, get the HG004 data, run `meth-data-test.py`.
+- Did: downloaded the public HG004 bedMethyl (ONT Open Data, giab_2025.01,
+  PAY87778, 200 MB) into `data/`.
+- Decided: work on the marimo notebooks with Claude Code via marimo pair.
+- Next: `uv sync`, update marimo to ≥ 0.26, install marimo pair, run
+  `meth-data-test.py` with it.

@@ -5,7 +5,8 @@ Move answered ones to the bottom with the answer and date.
 
 ## For David
 
-- [ ] Which exact HG004 file did you use (ONT Open Data S3 or GIAB; which run)?
+- [ ] Is the HG004 file from ONT Open Data giab_2025.01 / PAY87778 the same one you used?
+- [ ] OK to raise the marimo minimum to `>=0.26` in `pyproject.toml` (needed for marimo pair)?
 - [ ] Collaborator access or a fork?
 - [ ] Python notebooks first, or start with Mosaic/JS early?
 

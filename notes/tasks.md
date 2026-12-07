@@ -14,9 +14,12 @@ Tick a box when done and add a line to `journal.md`.
       in-process analytical database suit dataframe-shaped data?
 - [ ] **4. Explore the meth-fun repo**
   - [x] Clone it and create the branch `lucka_dev`.
-  - [ ] `uv sync`, download a public HG004 (NA24143) bedMethyl file into `data/`
-        (ONT Open Data S3 or GIAB; check with David which file the notebooks used).
-  - [ ] Run `uv run marimo edit meth-data-test.py` and play with the coverage slider.
+  - [x] Download the public HG004 (NA24143) bedMethyl into `data/` (ONT Open Data,
+        giab_2025.01, wf-human-variation, sup, flow cell PAY87778).
+  - [ ] `uv sync` and check `uv run marimo --version` (marimo pair needs ≥ 0.26).
+  - [ ] Install marimo pair for Claude Code (see `CLAUDE.md`).
+  - [ ] Run `meth-data-test.py` with `/marimo-pair with me on meth-data-test.py`
+        and play with the coverage slider.
   - [ ] Read `research/direction.md` and `research/README.md`.
   - [ ] Write a half-page summary in `journal.md`: what the code does and what's missing.
   - [ ] Write 3–5 questions you'd like to ask of the data that the current plots can't answer.

@@ -38,6 +38,24 @@ Later: a public demo with public data, and a Jupyter widget.
 - Python ≥ 3.14, managed with `uv` (`uv sync`, `uv run marimo edit <file>`).
 - Data lives in `data/`, which is git-ignored.
 
+## Working in notebooks: marimo pair
+
+We work on the marimo notebooks together with Claude Code through **marimo pair**
+(https://docs.marimo.io/guides/generate_with_ai/marimo_pair/). Claude connects
+to the running notebook, can inspect variables and the loaded data, tries code
+in a scratchpad first, and then edits the notebook while Lucka watches and edits too.
+
+- Requires marimo ≥ 0.26 (`pyproject.toml` currently says `>=0.25.2`; check
+  `uv run marimo --version`).
+- Install once (in WSL):
+  `claude plugin marketplace add marimo-team/marimo-pair` and
+  `claude plugin install marimo-pair@marimo-pair`
+- Start a session: `/marimo-pair with me on meth-data-test.py`
+- Connect to an already-running notebook: in marimo, Actions → "Pair an agent"
+  → copy the command and run it in the terminal.
+- Prefer working through marimo pair over editing notebook `.py` files blindly,
+  so changes are run and checked against the loaded data.
+
 ## Data
 
 - **Development and the public demo:** public ONT data only. HG004 (NA24143)
