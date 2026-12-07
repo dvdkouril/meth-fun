@@ -30,6 +30,12 @@ Move answered ones to the bottom with the answer and date.
 - (from `research/direction.md`) Is aggregated data (bedMethyl) enough, or do we
   need per-read detail (modBAM)?
 - (from `research/direction.md`) Which 2–3 biological questions must the tool answer?
+- (HG004 DuckDB) Median coverage is only 3×. Which coverage threshold is sensible
+  as a default filter, and how much of the genome remains above it?
+- (HG004 DuckDB) Why does mean coverage differ so much between chromosomes
+  (chr1 9.6× vs chr2 5.5×)? Run effect, mapping, or something in the data?
+- (HG004 DuckDB) 6mA calls appear in human DNA (276 k sites). Filter them out by default?
+- (HG004 DuckDB) How does the coverage of my own samples compare?
 
 ---
 
