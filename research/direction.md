@@ -16,6 +16,9 @@ Existing tools do one of two things:
 What's missing is doing both together: filtering interactively and seeing the
 result on the reference genome right away.
 
+The main gap = ability to specify potentially many regions of interest, in a
+flexible manner.
+
 ## Existing tools
 
 - **IGV**: genome browser that colors modBAM reads by modification.
