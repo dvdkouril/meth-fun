@@ -24,7 +24,9 @@ Tools: [methylartist](https://github.com/adamewing/methylartist),
   <img src="img/methylartist-scoredist.png" height="180" title="methylartist: per-call LLR density">
 </p>
 
-## Genome tracks
+## Genome views
+
+Locus scale:
 
 - **Per-CpG track**: % modified as bars or points, with a coverage track.
   - modbamtools: dots + smoothed line, with gene and ChIP tracks
@@ -42,6 +44,17 @@ Tools: [methylartist](https://github.com/adamewing/methylartist),
   <img src="img/nanomethviz-gene.png" height="180" title="NanoMethViz: smoothed track">
   <img src="img/methylartist-locus.png" height="180" title="methylartist: read-level plot">
   <img src="img/methylartist-phased.png" height="180" title="methylartist: PEG3 by haplotype">
+</p>
+
+Chromosome / genome scale:
+
+- **Binned chromosome view**: ideogram heatmap or Manhattan-style; shows
+  PMDs, centromeres, imprinted clusters.
+  - methylartist: whole chr22, smoothed, not an ideogram
+- **Methylation vs. CpG density**: 2D density.
+
+<p>
+  <img src="img/methylartist-region-chr22.png" height="180" title="methylartist: whole chr22">
 </p>
 
 ## Aggregates over regions
@@ -63,17 +76,6 @@ Tools: [methylartist](https://github.com/adamewing/methylartist),
   <img src="img/methylartist-composite-l1.png" height="180" title="methylartist: L1 composite">
   <img src="img/methylartist-segplot-violin.png" height="180" title="methylartist: violin per class">
   <img src="img/methylartist-segplot-strip.png" height="180" title="methylartist: strip per class">
-</p>
-
-## Whole genome
-
-- **Binned chromosome view**: ideogram heatmap or Manhattan-style; shows
-  PMDs, centromeres, imprinted clusters.
-  - methylartist: whole chr22, smoothed, not an ideogram
-- **Methylation vs. CpG density**: 2D density.
-
-<p>
-  <img src="img/methylartist-region-chr22.png" height="180" title="methylartist: whole chr22">
 </p>
 
 ## Comparing samples

@@ -71,10 +71,11 @@ Details and links in [tools](tools.md).
 Catalog with examples in [plots](plots.md).
 
 - QC and distributions: % modified, coverage, call probability histograms.
-- Genome tracks: per-CpG, smoothed, read-level, per-haplotype.
+- Genome views: per-CpG, smoothed, read-level, per-haplotype tracks at a
+  locus; binned views of whole chromosomes.
 - Aggregates over regions: metaplots, region × bin heatmaps, violins per
   annotation class.
-- Whole genome, sample comparison (scatter, volcano, PCA), integrative.
+- Sample comparison (scatter, volcano, PCA), integrative.
 - Most aggregates are "select regions, then summarize": a direct fit for the
   region selection model.
 - Existing tools make these static and locus-scoped; whole-genome views and
