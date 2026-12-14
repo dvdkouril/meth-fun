@@ -56,6 +56,21 @@ Two important file formats:
       coverage, so filter or pivot on `name`
     - older modkit versions used spaces for columns 10–18; our file is all tabs
 
+Example data: GIAB HG004 (human, Ashkenazi trio mother), ONT R10.4.1 sup,
+flowcell PAY87778, from the public `ont-open-data` S3 bucket
+(`giab_2025.01`, no credentials; `aws s3 ls --no-sign-request`):
+- modBAM: [calls.sorted.bam](https://ont-open-data.s3.amazonaws.com/giab_2025.01/basecalling/sup/HG004/PAY87778/calls.sorted.bam)
+  (+ `.bai`)
+    - 95 GB, aligned to GRCh38; `MM`/`ML` carry 5mC, 5hmC, 6mA
+    - indexed, so fetch only a region over HTTPS (htslib/pysam/oxbow) instead
+      of downloading it all
+    - the haplotagged CRAM in `analysis/wf-human-variation/` adds `HP` tags,
+      but streaming it from S3 failed with CRC errors
+- bedMethyl: [SAMPLE.wf_mods.ungrouped.bedmethyl.gz](https://ont-open-data.s3.amazonaws.com/giab_2025.01/analysis/wf-human-variation/sup/HG004/PAY87778/output/SAMPLE.wf_mods.ungrouped.bedmethyl.gz)
+    - 200 MB, `wf-human-variation` output from the same reads; this is
+      `data/HG004_sup_PAY87778.wf_mods.ungrouped.bedmethyl.gz`
+    - `.1` / `.2` files next to it are the per-haplotype pileups
+
 ## tools
 
 Details and links in [tools](tools.md).
