@@ -1,5 +1,36 @@
 # methylation data research
 
+## gap
+
+Methylation data has a value at every base. That's too fine to read directly,
+so analysis depends on filtering it down to the regions that matter.
+
+Existing tools either show the data on the genome without querying it, or
+query it away from the genome (see [tools](#tools)). What's missing is doing
+both together: filtering interactively and seeing the result on the reference
+genome right away.
+
+The main gap = ability to specify potentially many regions of interest, in a
+flexible manner.
+
+## idea
+
+- **Region selection model**: composable selections that compile to SQL.
+  - annotation: promoters, CpG islands, gene bodies, repeats
+  - coordinates: loci, uploaded BED
+  - values: coverage, % modified, variance across samples
+  - derived: flanks, windows, DMRs
+  - set operations over all of the above
+- **Genome view**: a new Mosaic view, linked to the other views by
+  cross-filtering.
+- **Stack**: bedMethyl → Parquet → DuckDB → Mosaic.
+
+## open questions
+
+- Multiple samples from the start (long table with a `sample` column)?
+- Is aggregated data enough, or will users need per-read detail from modBAM?
+- Which 2–3 real biological questions does this need to answer?
+
 ## file formats
 
 Two important file formats:
@@ -25,27 +56,32 @@ Two important file formats:
       coverage, so filter or pivot on `name`
     - older modkit versions used spaces for columns 10–18; our file is all tabs
 
-## visualization tools
+## tools
 
-- methplotlib
-    - [github](https://github.com/wdecoster/methplotlib)
-    - [De Coster 2020 (Bioinformatics)](https://doi.org/10.1093/bioinformatics/btaa093)
-- methylartist
-    - [github](https://github.com/adamewing/methylartist)
-    - [Cheetham 2022 (Bioinformatics)](https://academic.oup.com/bioinformatics/article/38/11/3109/6575433)
-- nanomethviz
-    - R
-- modbamtools
-    - [github](https://github.com/rrazaghi/modbamtools)
-    - [Razaghi 2022 (bioRxiv)](https://doi.org/10.1101/2022.07.07.499188)
-- igv
+Details and links in [tools](tools.md).
 
-Kinda cool write up of the whole protocol:
-<https://nanoporetech.com/document/reduced-representation-methylation-multiplex-sequencing-v14>
+- **Show it on the genome, without querying it**: IGV, methplotlib,
+  methylartist, modbamtools, NanoMethViz. Static or browsing views, one locus
+  at a time.
+- **Query it, away from the genome**: modkit, bedtools, methylKit, bsseq, DSS.
+  Tables and summaries; each change means rerunning a script.
 
-This should be a prominent source of sample data: <https://epi2me.nanoporetech.com/dataindex/>
+## plots
 
-## notes
+Catalog with examples in [plots](plots.md).
 
-- [Direction](direction.md)
-- [Plot types](plots.md)
+- QC and distributions: % modified, coverage, call probability histograms.
+- Genome tracks: per-CpG, smoothed, read-level, per-haplotype.
+- Aggregates over regions: metaplots, region × bin heatmaps, violins per
+  annotation class.
+- Whole genome, sample comparison (scatter, volcano, PCA), integrative.
+- Most aggregates are "select regions, then summarize": a direct fit for the
+  region selection model.
+- Existing tools make these static and locus-scoped; whole-genome views and
+  metaplots linked by cross-filtering are the new part.
+
+## sources
+
+- Write up of the whole protocol:
+  <https://nanoporetech.com/document/reduced-representation-methylation-multiplex-sequencing-v14>
+- Sample data: <https://epi2me.nanoporetech.com/dataindex/>
