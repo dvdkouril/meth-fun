@@ -37,6 +37,8 @@ Two important file formats:
 - modBAM
     - plain BAM (aligned reads) plus per-read tags: `MM` (which bases carry a
       modification call) and `ML` (probability of each call)
+    - a convention, not a format: plain `.bam` (or `.cram`) files, recognized
+      only by the tags
     - keeps single molecules: which calls co-occur on the same read
     - shown as a pileup with CpGs colored by call, like IGV's "color by base
       modification": read-level and haplotype plots in [plots](plots.md)
