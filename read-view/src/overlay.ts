@@ -14,20 +14,24 @@ interface OverlayState {
   height: number;
   chrom: string;
   loaded?: [number, number];
+  message: string | null;
 }
 
-/** Draws the genomic axis and shades the area without loaded data. Sizes in CSS pixels. */
+/**
+ * Draws the genomic axis, shades the area without loaded data and shows an
+ * optional message. Sizes in CSS pixels.
+ */
 export function drawOverlay(ctx: CanvasRenderingContext2D, dpr: number, state: OverlayState) {
-  const { x, width, height, chrom, loaded } = state;
+  const { x, width, height, chrom, loaded, message } = state;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, width, height);
 
-  if (loaded) {
-    const [loadedStart, loadedEnd] = loaded.map(x);
-    ctx.fillStyle = UNLOADED_SHADE;
-    if (loadedStart > 0) ctx.fillRect(0, AXIS_HEIGHT, Math.min(loadedStart, width), height);
-    if (loadedEnd < width) ctx.fillRect(Math.max(loadedEnd, 0), AXIS_HEIGHT, width, height);
-  }
+  const [loadedStart, loadedEnd] = loaded ? loaded.map(x) : [width, width];
+  ctx.fillStyle = UNLOADED_SHADE;
+  if (loadedStart > 0) ctx.fillRect(0, AXIS_HEIGHT, Math.min(loadedStart, width), height);
+  if (loadedEnd < width) ctx.fillRect(Math.max(loadedEnd, 0), AXIS_HEIGHT, width, height);
+
+  if (message) drawMessage(ctx, message, width, height);
 
   ctx.fillStyle = "white";
   ctx.fillRect(0, 0, width, AXIS_HEIGHT);
@@ -59,4 +63,16 @@ export function drawOverlay(ctx: CanvasRenderingContext2D, dpr: number, state: O
   ctx.fillStyle = INK;
   ctx.font = `bold ${FONT}`;
   ctx.fillText(chrom, 4, 4);
+}
+
+function drawMessage(ctx: CanvasRenderingContext2D, message: string, width: number, height: number) {
+  ctx.font = "13px system-ui, sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  const boxWidth = ctx.measureText(message).width + 24;
+  const centerY = AXIS_HEIGHT + (height - AXIS_HEIGHT) / 2;
+  ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
+  ctx.fillRect((width - boxWidth) / 2, centerY - 14, boxWidth, 28);
+  ctx.fillStyle = INK;
+  ctx.fillText(message, width / 2, centerY);
 }

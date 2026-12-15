@@ -70,7 +70,7 @@ export class RectRenderer {
   }
 
   setData(instances: ReadInstances) {
-    this.clearLayers();
+    this.clearData();
     this.layers.push(this.createLayer(instances.reads, READ_HEIGHT_FRAC));
     this.layers.push(this.createLayer(instances.calls, CALL_HEIGHT_FRAC));
   }
@@ -117,7 +117,7 @@ export class RectRenderer {
   }
 
   destroy() {
-    this.clearLayers();
+    this.clearData();
     this.device.destroy();
   }
 
@@ -138,7 +138,7 @@ export class RectRenderer {
     return { buffer, count: rects.count, uniform, bindGroup, heightFrac };
   }
 
-  private clearLayers() {
+  clearData() {
     for (const layer of this.layers) {
       layer.buffer.destroy();
       layer.uniform.destroy();

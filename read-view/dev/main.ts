@@ -1,29 +1,49 @@
-import { tableFromIPC } from "apache-arrow";
-import { createReadView } from "../src";
+import { createModBamViewer, type ViewerStatus } from "../src";
 
-const DATA_URL = "/peg3.arrow";
+const HG004_MODBAM =
+  "s3://ont-open-data/giab_2025.01/basecalling/sup/HG004/PAY87778/calls.sorted.bam";
+const PEG3 = "chr19:56,826,000-56,846,000";
+
+const params = new URLSearchParams(location.search);
+const url = params.get("url") ?? HG004_MODBAM;
+const region = params.get("region") ?? PEG3;
 
 const status = document.getElementById("status")!;
+const regionInput = document.getElementById("region") as HTMLInputElement;
+
+const format = (n: number) => Math.round(n).toLocaleString();
+
+function describe(s: ViewerStatus): string {
+  switch (s.state) {
+    case "loading":
+      return `loading ${s.chrom}:${format(s.start)}-${format(s.end)}…`;
+    case "ready":
+      return `${format(s.readCount)} reads, ${format(s.callCount)} CpG calls in ${format(s.end - s.start)} bp`;
+    case "zoomed-out":
+      return `zoomed out beyond ${format(s.maxSpan)} bp, not loading reads`;
+    case "error":
+      return `error: ${s.error}`;
+  }
+}
 
 async function main() {
-  const table = tableFromIPC(await (await fetch(DATA_URL)).arrayBuffer());
-  const meta = table.schema.metadata;
-  const loaded: [number, number] = [Number(meta.get("start")), Number(meta.get("end"))];
-
-  const view = await createReadView(document.getElementById("view")!, {
-    table,
-    chrom: meta.get("chrom")!,
-    chromLength: Number(meta.get("chrom_length")),
-    region: loaded,
-    loaded,
+  regionInput.value = region;
+  const viewer = await createModBamViewer(document.getElementById("view")!, { url, region });
+  document.getElementById("chromosomes")!.append(
+    ...viewer.chromosomes.map((c) => Object.assign(document.createElement("option"), { value: c.name })),
+  );
+  viewer.onStatus((s) => {
+    status.textContent = describe(s);
+    if (s.state === "error") console.error(s.error);
   });
-
-  const showRegion = (start: number, end: number) => {
-    const span = Math.round(end - start).toLocaleString();
-    status.textContent = `${table.numRows.toLocaleString()} calls · showing ${span} bp`;
-  };
-  showRegion(...loaded);
-  view.onRegionChange(showRegion);
+  document.getElementById("nav")!.addEventListener("submit", (event) => {
+    event.preventDefault();
+    try {
+      viewer.goTo(regionInput.value);
+    } catch (error) {
+      status.textContent = String(error);
+    }
+  });
 }
 
 main().catch((error) => {

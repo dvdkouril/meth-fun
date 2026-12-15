@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@gmod/bam':
+        specifier: ^10.3.1
+        version: 10.3.1
       apache-arrow:
         specifier: ^21.2.0
         version: 21.2.0
@@ -47,6 +50,19 @@ importers:
         version: 8.4.3(@types/node@25.9.13)
 
 packages:
+
+  '@gmod/bam@10.3.1':
+    resolution: {integrity: sha512-KbCmm67GYKYSwLKPnOIpkk0zwzrOE1RNsDL45l1O7K3oA6zrQlAlQJzfTmJMk8gVGAf3Su0eI2aOx/+eU75gbg==}
+
+  '@gmod/bgzf-filehandle@6.8.5':
+    resolution: {integrity: sha512-kVM/7/OSMkUba9PEokm7kZ3jZqXxZdtYNFjZe6S2a48Xpci7SL74dTBwyFAYCoLm5/ynd8Pr9S2Ycy7Fbvjs2A==}
+
+  '@gmod/shared-read-cache@2.1.0':
+    resolution: {integrity: sha512-AyiUt0hiEGl7lWc1fuigbXR/RToIw3h72dalaRoSNau9WL9ux9rEfkcsXDYTgSDudehfAEQac1jTvn2zrfnELQ==}
+
+  '@jbrowse/quick-lru@8.0.0':
+    resolution: {integrity: sha512-zToC0THd94TGr4cWMp9eOCRB8eeN004ncajZzVOoM8WEWV90YMTX5SX9zY6Nk1hhY7ASKWnfOmguXt7SoXaLzw==}
+    engines: {node: '>=22'}
 
   '@oxc-project/types@0.161.0':
     resolution: {integrity: sha512-9vJdwWhmlmA/bqykS4fdREI7aDvCjoYucXAB8ARsIZWFLx/1NeNXhTPgQab6ZuDp99exJXBlY1mY/oJf7rXYqg==}
@@ -385,6 +401,9 @@ packages:
     engines: {node: ^8.16.0 || ^10.6.0 || >=11.0.0}
     os: [darwin]
 
+  generic-filehandle2@2.7.3:
+    resolution: {integrity: sha512-/iuOhoSJ2Uqb/oxRKWEF9IsRzAvvoyOWho1nDG2s8aSfGGYgdrpLThY4Vd6AiYnn3nGAKukamEjPI/4EDRcvaQ==}
+
   internmap@2.0.3:
     resolution: {integrity: sha512-5Hh7Y1wQbvY5ooGgPbDaL5iYLAPzMTUrjMulskHLH6wnv/A+1q5rgEaiuqEjB+oxGXIVZs1FF+R/KPN3ZSQYYg==}
     engines: {node: '>=12'}
@@ -477,6 +496,9 @@ packages:
     cpu: [x64, arm64]
     os: [win32]
 
+  pako-esm2@2.0.2:
+    resolution: {integrity: sha512-bm+PwddAyroj8Ny8tNuLepGW28OUdI2b/PkvhaW2jHBVZ5fgcR1xsrLPiOKwk8LoXyc1az2NdHlvICBN2BjR6Q==}
+
   picocolors@1.1.1:
     resolution: {integrity: sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==}
 
@@ -556,6 +578,22 @@ packages:
         optional: true
 
 snapshots:
+
+  '@gmod/bam@10.3.1':
+    dependencies:
+      '@gmod/bgzf-filehandle': 6.8.5
+      '@gmod/shared-read-cache': 2.1.0
+      '@jbrowse/quick-lru': 8.0.0
+      generic-filehandle2: 2.7.3
+
+  '@gmod/bgzf-filehandle@6.8.5':
+    dependencies:
+      generic-filehandle2: 2.7.3
+      pako-esm2: 2.0.2
+
+  '@gmod/shared-read-cache@2.1.0': {}
+
+  '@jbrowse/quick-lru@8.0.0': {}
 
   '@oxc-project/types@0.161.0': {}
 
@@ -774,6 +812,8 @@ snapshots:
   fsevents@2.3.3:
     optional: true
 
+  generic-filehandle2@2.7.3: {}
+
   internmap@2.0.3: {}
 
   json-with-bigint@3.5.14: {}
@@ -831,6 +871,8 @@ snapshots:
 
   napi-windows-process-start-time@0.1.0:
     optional: true
+
+  pako-esm2@2.0.2: {}
 
   picocolors@1.1.1: {}
 
