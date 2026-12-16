@@ -128,11 +128,91 @@ def _(PARQUET_PATH, duckdb, mo, time):
     return
 
 
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## A Mosaic idea in marimo: a brush that filters another chart
+
+    Brush a coverage range in the first chart. The brush becomes a SQL `WHERE`
+    clause, and DuckDB recomputes the % modified histogram for only those CpGs.
+    In Mosaic, the coordinator does this for every linked view.
+    """)
+    return
+
+
+@app.cell
+def _(alt, con, mo):
+    coverage_bins = con.sql("""
+    SELECT least(valid_cov, 60) AS coverage, count(*) AS cpgs
+    FROM meth
+    WHERE mod_code = 'm'
+    GROUP BY coverage
+    ORDER BY coverage
+    """).df()
+
+    _brush = alt.selection_interval(encodings=["x"], name="coverage_brush")
+
+    coverage_chart = mo.ui.altair_chart(
+        alt.Chart(coverage_bins, title="CpGs by valid coverage (60 = 60 or more)")
+        .mark_bar()
+        .encode(
+            x=alt.X("coverage:Q", title="valid coverage"),
+            y=alt.Y("cpgs:Q", title="CpGs"),
+        )
+        .add_params(_brush)
+        .properties(width=500, height=180)
+    )
+    coverage_chart
+    return (coverage_chart,)
+
+
+@app.cell
+def _(coverage_chart):
+    import math
+
+    _range = coverage_chart.selections.get("coverage_brush", {}).get("coverage")
+    if not _range:
+        coverage_filter = "TRUE"
+    else:
+        _low, _high = math.ceil(_range[0]), math.floor(_range[1])
+        coverage_filter = (
+            f"valid_cov >= {_low}" if _high >= 60 else f"valid_cov BETWEEN {_low} AND {_high}"
+        )
+    return (coverage_filter,)
+
+
+@app.cell
+def _(alt, con, coverage_filter, mo):
+    pct_sql = f"""
+    SELECT least(floor(pct_modified / 5) * 5, 95) AS pct_bin, count(*) AS cpgs
+    FROM meth
+    WHERE mod_code = 'm' AND {coverage_filter}
+    GROUP BY pct_bin
+    ORDER BY pct_bin
+    """
+    pct_bins = con.sql(pct_sql).df()
+
+    _chart = (
+        alt.Chart(pct_bins, title=f"% modified (5mC), {int(pct_bins.cpgs.sum()):,} CpGs")
+        .mark_bar()
+        .encode(
+            x=alt.X("pct_bin:Q", bin=alt.Bin(binned=True, step=5), title="% modified"),
+            x2="pct_bin_end:Q",
+            y=alt.Y("cpgs:Q", title="CpGs"),
+        )
+        .transform_calculate(pct_bin_end="datum.pct_bin + 5")
+        .properties(width=500, height=180)
+    )
+    mo.vstack([mo.md(f"```sql\n{pct_sql.strip()}\n```"), _chart])
+    return
+
+
 @app.cell
 def _():
+    import altair as alt
     import marimo as mo
 
-    return (mo,)
+    return alt, mo
 
 
 if __name__ == "__main__":
