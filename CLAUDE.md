@@ -1,3 +1,5 @@
+@AGENTS.md
+
 # CLAUDE.md
 
 Context for Claude Code sessions in this repository.
@@ -11,7 +13,7 @@ Possible venues: IEEE VIS (design study) or Bioinformatics (Application Note).
 **Main contribution (to be sharpened):** flexible selections across many genomic
 locations, such as promoters, CpG islands, gene bodies, uploaded BED files,
 coverage and methylation thresholds, and set operations between them. The
-selections compile to SQL and drive linked views. See `research/direction.md`.
+selections compile to SQL and drive linked views. See `research/README.md`.
 
 **Biological motivation:** with a medical genomics group, we ask whether methylation
 data can help predict remission in lymphoma (DLBCL) patients. There are few
