@@ -19,7 +19,7 @@ def _():
         'n_canonical':'INTEGER','n_othermod':'INTEGER','n_delete':'INTEGER',
         'n_fail':'INTEGER','n_diff':'INTEGER','n_nocall':'INTEGER'})
     """)
-    return (con,)
+    return con, duckdb
 
 
 @app.cell
@@ -74,10 +74,65 @@ def _(con):
 
 
 @app.cell
+def _(con, mo):
+    import os
+    import time
+
+    PARQUET_PATH = "data/HG004.parquet"
+
+    _t = time.perf_counter()
+    con.sql(f"COPY meth TO '{PARQUET_PATH}' (FORMAT parquet)")
+    _write_s = time.perf_counter() - _t
+
+    _gz_mb = os.path.getsize("data/HG004_sup_PAY87778.wf_mods.ungrouped.bedmethyl.gz") / 1e6
+    _pq_mb = os.path.getsize(PARQUET_PATH) / 1e6
+    mo.md(
+        f"Wrote `{PARQUET_PATH}` in **{_write_s:.1f} s**. "
+        f"Size: gzip bedMethyl {_gz_mb:.0f} MB, Parquet {_pq_mb:.0f} MB."
+    )
+    return PARQUET_PATH, time
+
+
+@app.cell
+def _(PARQUET_PATH, duckdb, mo, time):
+    # load times: gzip bedMethyl vs Parquet, each into a fresh in-memory DuckDB
+    GZ_SOURCE = """read_csv('data/HG004_sup_PAY87778.wf_mods.ungrouped.bedmethyl.gz',
+      delim='\t', header=false, columns={
+        'chrom':'VARCHAR','start':'BIGINT','end':'BIGINT','mod_code':'VARCHAR',
+        'score':'INTEGER','strand':'VARCHAR','thick_start':'BIGINT','thick_end':'BIGINT',
+        'color':'VARCHAR','valid_cov':'INTEGER','pct_modified':'DOUBLE','n_mod':'INTEGER',
+        'n_canonical':'INTEGER','n_othermod':'INTEGER','n_delete':'INTEGER',
+        'n_fail':'INTEGER','n_diff':'INTEGER','n_nocall':'INTEGER'})"""
+
+    def _time_sql(sql):
+        _c = duckdb.connect()
+        _t = time.perf_counter()
+        _c.sql(sql)
+        _elapsed = time.perf_counter() - _t
+        _c.close()
+        return round(_elapsed, 2)
+
+    _mod_query = "SELECT mod_code, count(*), avg(pct_modified) FROM {} GROUP BY mod_code"
+
+    load_times = [
+        {"step": "load whole table", "source": "gzip bedMethyl",
+         "seconds": _time_sql(f"CREATE TABLE meth AS SELECT * FROM {GZ_SOURCE}")},
+        {"step": "load whole table", "source": "Parquet",
+         "seconds": _time_sql(f"CREATE TABLE meth AS SELECT * FROM '{PARQUET_PATH}'")},
+        {"step": "per mod_code query, no loading", "source": "gzip bedMethyl",
+         "seconds": _time_sql(f"CREATE TABLE r AS {_mod_query.format(GZ_SOURCE)}")},
+        {"step": "per mod_code query, no loading", "source": "Parquet",
+         "seconds": _time_sql(f"CREATE TABLE r AS {_mod_query.format(repr(PARQUET_PATH))}")},
+    ]
+    mo.ui.table(load_times, selection=None)
+    return
+
+
+@app.cell
 def _():
     import marimo as mo
 
-    return
+    return (mo,)
 
 
 if __name__ == "__main__":

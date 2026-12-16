@@ -20,7 +20,7 @@ Tick a box when done and add a line to `journal.md`.
   - [x] Install marimo pair for Claude Code (see `CLAUDE.md`).
   - [x] Run `meth-data-test.py` with `/marimo-pair with me on meth-data-test.py`
         and play with the coverage slider.
-  - [ ] Read `research/direction.md` and `research/README.md`.
+  - [ ] Read `research/README.md`, `research/tools.md` and `research/plots.md` (David merged `direction.md` into `README.md`).
   - [ ] Write a half-page summary in `journal.md`: what the code does and what's missing.
   - [ ] Write 3–5 questions you'd like to ask of the data that the current plots can't answer.
 - [ ] **5. Look at the data**
@@ -37,7 +37,7 @@ Tick a box when done and add a line to `journal.md`.
           Expected: m 11.6 M sites / 59.6 % / 3×; h 11.6 M / 0.9 % / 3×; a 276 k / 4.6 % / 1×.
     - [x] Cell 4: per chromosome (5mC only): number of CpGs, mean coverage, mean 5mC.
           Expected: chr1 9.6×, chr2 5.5×, chrX 8.7× mean coverage.
-    - [ ] Optional: save as Parquet (`COPY meth TO 'data/HG004.parquet' (FORMAT parquet)`)
+    - [x] Optional: save as Parquet (`COPY meth TO 'data/HG004.parquet' (FORMAT parquet)`)
           and compare load times.
     - [ ] Add a coverage-threshold query: how many CpGs remain at ≥ 5×, ≥ 10×, ≥ 20×?
     - [ ] Write what you notice in `journal.md` (see the questions in `questions.md`).

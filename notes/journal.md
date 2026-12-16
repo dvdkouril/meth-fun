@@ -36,3 +36,11 @@ Format:
   query; results match the expected values. CpGs remaining: ≥5× 38.5 % (4.5 M),
   ≥10× 20.2 % (2.3 M), ≥20× 8.4 % (1.0 M). chrY has 12 k CpGs at 21.5 % 5mC
   in a female sample, probably mismapped X/Y-homologous reads.
+
+## 2026-12-16
+
+- Did: saved HG004 as Parquet (`data/HG004.parquet`, via DuckDB `COPY`) and timed
+  loads in `notebooks/duckdb-explore.py`. Whole table: gzip 21.9 s vs Parquet 4.7 s.
+  A per-`mod_code` query straight on the file, without loading: gzip 8.2 s vs
+  Parquet 0.08 s. The Parquet file is bigger, though: 370 MB vs 210 MB gzip
+  (DuckDB's default Snappy compression).
