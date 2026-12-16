@@ -44,3 +44,12 @@ Format:
   A per-`mod_code` query straight on the file, without loading: gzip 8.2 s vs
   Parquet 0.08 s. The Parquet file is bigger, though: 370 MB vs 210 MB gzip
   (DuckDB's default Snappy compression).
+- Did: rebuilt one Mosaic idea in `notebooks/duckdb-explore.py`: brushing the
+  coverage histogram becomes a SQL `WHERE` clause, and DuckDB recomputes the
+  % modified histogram for the selected CpGs.
+- Learned / noticed: much of the "peaks at 0 % and 100 %" shape is caused by low
+  coverage, not biology. With 1–4 reads, % modified can only be values like 0, 33,
+  50 or 100. Share of 5mC CpGs at the extremes (≤ 10 % or ≥ 90 %): < 5× 85 %,
+  5–9× 48 %, ≥ 10× 45 %. Above 5× the distribution barely changes, so ≥ 5× may
+  be enough as a default filter. Found by brushing, which is the kind of finding
+  the tool should support.
