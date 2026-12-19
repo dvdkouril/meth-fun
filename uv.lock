@@ -400,7 +400,7 @@ wheels = [
 ]
 
 [[package]]
-name = "methylation"
+name = "methaic"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
