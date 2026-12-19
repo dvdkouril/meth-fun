@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>read-view</title>
+    <style>
+      body { margin: 0; font: 13px system-ui, sans-serif; }
+      form { display: flex; gap: 8px; align-items: center; padding: 8px 12px; }
+      #region { width: 280px; font: inherit; }
+      #status { color: #555; }
+      #view { height: 520px; border-top: 1px solid #ddd; border-bottom: 1px solid #ddd; }
+    </style>
+  </head>
+  <body>
+    <form id="nav">
+      <input id="region" list="chromosomes" spellcheck="false" />
+      <datalist id="chromosomes"></datalist>
+      <button>Go</button>
+      <span id="status">opening BAM and index…</span>
+    </form>
+    <div id="view"></div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

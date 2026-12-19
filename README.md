@@ -1,4 +1,4 @@
-# methylation
+# methaic
 
 Exploring methylation data from nanopore sequencing.
 

@@ -13,6 +13,20 @@ genome right away.
 The main gap = ability to specify potentially many regions of interest, in a
 flexible manner.
 
+Second gap: read-level data across zoom levels.
+- Fetching one region of a huge file is solved for every format (`.bai`,
+  `.crai`, tabix, bigWig/bigBed R-trees), also over HTTP range requests.
+- Multiscale summaries are solved only for data that reduces per bin: signal
+  (bigWig, TDF), intervals (bigBed), Hi-C matrices (`.mcool`).
+- Reads aren't: IGV and JBrowse show them only below a visibility window
+  (~30 kb); zoomed out you get a separately prepared average track.
+- Averages lose how molecules differ (PEG3: ~50% average, but reads are
+  either mostly methylated or mostly not).
+- Open part is the representation: what summary of many reads keeps that
+  difference visible when zoomed out (per-bin histograms of read
+  methylation, or count/sum/sum of squares over reads like bigWig zoom
+  levels).
+
 ## idea
 
 - **Region selection model**: composable selections that compile to SQL.
@@ -23,13 +37,21 @@ flexible manner.
   - set operations over all of the above
 - **Genome view**: a new Mosaic view, linked to the other views by
   cross-filtering.
-- **Stack**: bedMethyl → Parquet → DuckDB → Mosaic.
+- **Read-level view**: modBAM reads as rows, CpG calls colored, navigable
+  from a locus toward the whole genome. First version in `read-view/`.
+- **Stack**: separate components, combined in marimo notebooks before any app.
+  - extraction: pysam per region, modkit for full passes
+  - query: DuckDB over Parquet (local or S3)
+  - linking views: Mosaic; Selections are SQL predicates
+  - genome view rendering: TypeScript + WebGPU, later wrapped in anywidget
 
 ## open questions
 
 - Multiple samples from the start (long table with a `sample` column)?
 - Is aggregated data enough, or will users need per-read detail from modBAM?
 - Which 2–3 real biological questions does this need to answer?
+- What should zoomed-out read data look like (see [gap](#gap))?
+- Read order: packed by position now; by haplotype or methylation instead?
 
 ## file formats
 
@@ -71,7 +93,16 @@ flowcell PAY87778, from the public `ont-open-data` S3 bucket
 - bedMethyl: [SAMPLE.wf_mods.ungrouped.bedmethyl.gz](https://ont-open-data.s3.amazonaws.com/giab_2025.01/analysis/wf-human-variation/sup/HG004/PAY87778/output/SAMPLE.wf_mods.ungrouped.bedmethyl.gz)
     - 200 MB, `wf-human-variation` output from the same reads; this is
       `data/HG004_sup_PAY87778.wf_mods.ungrouped.bedmethyl.gz`
-    - `.1` / `.2` files next to it are the per-haplotype pileups
+    - `ungrouped` = only reads not assigned to a haplotype, not the full
+      pileup: coverage 1–2 at the PEG3 DMR vs. ~26 reads in the BAM
+    - `.1` / `.2` files next to it (~570 MB each) are the per-haplotype
+      pileups and hold most of the signal
+
+Summary formats with built-in zoom levels (UCSC "BBI" layout):
+- bigBed: binary, indexed, compressed BED (`bedToBigBed`)
+- bigWig: a numeric value along the genome, e.g. % methylation
+  (`bedGraphToBigWig`); each zoom level stores count, min, max, sum and sum
+  of squares per bin
 
 ## tools
 

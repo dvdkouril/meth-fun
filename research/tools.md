@@ -4,6 +4,13 @@
 
 - **IGV**: genome browser that colors modBAM reads by modification.
   Browses but doesn't query; one locus at a time.
+  - reads only below a visibility window (30 kb default), fetched by index;
+    coverage is computed from loaded reads and disappears with them
+  - zoomed out: separately prepared tracks (bigWig, TDF from `igvtools count`)
+  - `colorBy: basemod2` colors every call (blue/red), `basemod` only modified
+    ones; `groupBy: strand` splits reads into groups
+  - [igv.js example](https://igv.org/web/release/3.5.0/examples/base-modifications.html):
+    pre-cut 26 kb PacBio HG002 BAM with 5mC and 6mA
 - **methplotlib**: Python; plots methylation over a given region.
   Region fixed up front; static output.
   - [github](https://github.com/wdecoster/methplotlib),
